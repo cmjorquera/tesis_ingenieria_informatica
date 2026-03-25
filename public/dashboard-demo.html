@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Dashboard Demo | Panel Integrador SIAE</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800&family=Source+Sans+3:wght@400;500;600;700&display=swap"
+        rel="stylesheet"
+    >
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+        rel="stylesheet"
+        integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH"
+        crossorigin="anonymous"
+    >
+    <link
+        rel="stylesheet"
+        href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+    >
+    <link rel="stylesheet" href="./assets/css/system-ui.css">
+</head>
+<body class="system-shell">
+    <div class="system-wrapper">
+        <aside class="sidebar-system">
+            <div class="sidebar-brand">
+                <div class="sidebar-brand-mark">
+                    <i class="bi bi-buildings"></i>
+                </div>
+                <div>
+                    <div class="sidebar-brand-title">Panel SIAE</div>
+                    <div class="sidebar-brand-subtitle">Gestión institucional</div>
+                </div>
+            </div>
+
+            <div class="sidebar-group">
+                <span class="sidebar-group-label">Principal</span>
+                <ul class="sidebar-nav">
+                    <li class="sidebar-nav-item"><a href="#" class="sidebar-link active"><i class="bi bi-grid-1x2"></i><span>Dashboard</span></a></li>
+                    <li class="sidebar-nav-item"><a href="#" class="sidebar-link"><i class="bi bi-people"></i><span>Alumnos</span></a></li>
+                    <li class="sidebar-nav-item"><a href="#" class="sidebar-link"><i class="bi bi-journal-check"></i><span>Matrículas</span></a></li>
+                    <li class="sidebar-nav-item"><a href="#" class="sidebar-link"><i class="bi bi-bar-chart"></i><span>Reportes</span></a></li>
+                </ul>
+            </div>
+
+            <div class="sidebar-group">
+                <span class="sidebar-group-label">Módulos futuros</span>
+                <ul class="sidebar-nav">
+                    <li class="sidebar-nav-item"><a href="#" class="sidebar-link"><i class="bi bi-exclamation-triangle"></i><span>Alumnos en riesgo</span></a></li>
+                    <li class="sidebar-nav-item"><a href="#" class="sidebar-link"><i class="bi bi-shield-check"></i><span>Bullying</span></a></li>
+                    <li class="sidebar-nav-item"><a href="#" class="sidebar-link"><i class="bi bi-calendar2-check"></i><span>Asistencia crítica</span></a></li>
+                    <li class="sidebar-nav-item"><a href="#" class="sidebar-link"><i class="bi bi-cash-stack"></i><span>Morosidad</span></a></li>
+                </ul>
+            </div>
+        </aside>
+
+        <main class="system-main">
+            <div class="content-area">
+                <header class="topbar-system">
+                    <div class="topbar-left">
+                        <div class="topbar-search">
+                            <i class="bi bi-search"></i>
+                            <input type="search" class="form-control" placeholder="Buscar alumno, matrícula o reporte">
+                        </div>
+                    </div>
+                    <div class="topbar-right">
+                        <button class="topbar-icon-action" type="button" aria-label="Notificaciones"><i class="bi bi-bell"></i></button>
+                        <button class="topbar-icon-action" type="button" aria-label="Accesos rápidos"><i class="bi bi-lightning-charge"></i></button>
+                        <div class="topbar-profile">
+                            <div>
+                                <strong>Coordinación Académica</strong>
+                                <small>Perfil institucional</small>
+                            </div>
+                            <div class="topbar-avatar">CA</div>
+                        </div>
+                    </div>
+                </header>
+
+                <section class="page-header">
+                    <div>
+                        <h1>Dashboard institucional</h1>
+                        <p>Vista base para monitoreo, seguimiento operativo y análisis conectado a SIAE.</p>
+                    </div>
+                    <div class="d-flex flex-wrap gap-2">
+                        <button class="btn-system btn-system-light"><i class="bi bi-funnel"></i>Filtros</button>
+                        <button class="btn-system btn-system-secondary"><i class="bi bi-arrow-repeat"></i>Sincronizar</button>
+                        <button class="btn-system btn-system-primary"><i class="bi bi-download"></i>Exportar reporte</button>
+                    </div>
+                </section>
+
+                <section class="system-grid system-grid-kpi mb-4">
+                    <article class="card-system card-kpi">
+                        <div class="card-kpi-icon"><i class="bi bi-people"></i></div>
+                        <div class="card-kpi-label">Total alumnos</div>
+                        <div class="card-kpi-value">1.284</div>
+                        <div class="card-kpi-trend"><i class="bi bi-arrow-up-right"></i>4.8% vs mes anterior</div>
+                    </article>
+                    <article class="card-system card-kpi">
+                        <div class="card-kpi-icon"><i class="bi bi-journal-check"></i></div>
+                        <div class="card-kpi-label">Matrículas activas</div>
+                        <div class="card-kpi-value">946</div>
+                        <div class="card-kpi-trend"><i class="bi bi-dash"></i>Estable esta semana</div>
+                    </article>
+                    <article class="card-system card-kpi">
+                        <div class="card-kpi-icon"><i class="bi bi-person-exclamation"></i></div>
+                        <div class="card-kpi-label">Riesgo académico</div>
+                        <div class="card-kpi-value">73</div>
+                        <div class="card-kpi-trend"><i class="bi bi-arrow-down-right"></i>2.1% menos alertas</div>
+                    </article>
+                    <article class="card-system card-kpi">
+                        <div class="card-kpi-icon"><i class="bi bi-cash-coin"></i></div>
+                        <div class="card-kpi-label">Morosidad</div>
+                        <div class="card-kpi-value">8.4%</div>
+                        <div class="card-kpi-trend"><i class="bi bi-arrow-up-right"></i>Seguimiento prioritario</div>
+                    </article>
+                </section>
+
+                <section class="system-grid system-grid-main">
+                    <div class="panel-stack">
+                        <article class="card-system">
+                            <div class="card-system-header">
+                                <div>
+                                    <h2 class="card-system-title">Filtros operativos</h2>
+                                    <p class="card-system-subtitle">Selecciona una vista resumida para el tablero principal.</p>
+                                </div>
+                                <div class="chip-group">
+                                    <button class="chip-filter active" type="button"><i class="bi bi-grid"></i>Resumen</button>
+                                    <button class="chip-filter" type="button"><i class="bi bi-mortarboard"></i>Académico</button>
+                                    <button class="chip-filter" type="button"><i class="bi bi-person-badge"></i>Convivencia</button>
+                                    <button class="chip-filter" type="button"><i class="bi bi-cash"></i>Financiero</button>
+                                </div>
+                            </div>
+                            <div class="card-system-body">
+                                <div class="row g-3">
+                                    <div class="col-md-4">
+                                        <div class="form-group-system">
+                                            <label for="periodo">Periodo</label>
+                                            <select id="periodo" class="form-select">
+                                                <option>2026 - Primer semestre</option>
+                                                <option>2025 - Segundo semestre</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <div class="form-group-system">
+                                            <label for="sede">Sede</label>
+                                            <select id="sede" class="form-select">
+                                                <option>Todas las sedes</option>
+                                                <option>Sede Centro</option>
+                                                <option>Sede Norte</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <div class="form-group-system">
+                                            <label for="busqueda">Búsqueda rápida</label>
+                                            <input id="busqueda" type="text" class="form-control" placeholder="Rut, nombre o curso">
+                                            <div class="form-help-system">Filtra sin salir del dashboard.</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </article>
+
+                        <article class="card-system">
+                            <div class="card-system-header">
+                                <div>
+                                    <h2 class="card-system-title">Listado reciente</h2>
+                                    <p class="card-system-subtitle">Ejemplo de tabla institucional moderna con estados consistentes.</p>
+                                </div>
+                                <button class="btn-system btn-system-light btn-system-sm"><i class="bi bi-sliders"></i>Configurar columnas</button>
+                            </div>
+                            <div class="card-system-body p-0">
+                                <div class="table-system-wrap">
+                                    <table class="table-system">
+                                        <thead>
+                                            <tr>
+                                                <th>Alumno</th>
+                                                <th>Curso</th>
+                                                <th>Estado</th>
+                                                <th>Asistencia</th>
+                                                <th>Matrícula</th>
+                                                <th>Acción</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr>
+                                                <td><strong>Martina Rojas</strong><br><span class="text-secondary small">martina.rojas@siae.local</span></td>
+                                                <td>2° Medio A</td>
+                                                <td><span class="badge-system badge-system-success">Vigente</span></td>
+                                                <td>96%</td>
+                                                <td><span class="badge-system badge-system-primary">Confirmada</span></td>
+                                                <td><button class="btn-system btn-system-light btn-system-sm"><i class="bi bi-eye"></i>Ver</button></td>
+                                            </tr>
+                                            <tr>
+                                                <td><strong>Tomás Pérez</strong><br><span class="text-secondary small">tomas.perez@siae.local</span></td>
+                                                <td>1° Medio B</td>
+                                                <td><span class="badge-system badge-system-warning">Seguimiento</span></td>
+                                                <td>81%</td>
+                                                <td><span class="badge-system badge-system-info">En revisión</span></td>
+                                                <td><button class="btn-system btn-system-light btn-system-sm"><i class="bi bi-eye"></i>Ver</button></td>
+                                            </tr>
+                                            <tr>
+                                                <td><strong>Valentina Soto</strong><br><span class="text-secondary small">valentina.soto@siae.local</span></td>
+                                                <td>8° Básico C</td>
+                                                <td><span class="badge-system badge-system-danger">Alerta</span></td>
+                                                <td>68%</td>
+                                                <td><span class="badge-system badge-system-neutral">Pendiente</span></td>
+                                                <td><button class="btn-system btn-system-light btn-system-sm"><i class="bi bi-eye"></i>Ver</button></td>
+                                            </tr>
+                                            <tr>
+                                                <td><strong>Diego Fuentes</strong><br><span class="text-secondary small">diego.fuentes@siae.local</span></td>
+                                                <td>4° Básico A</td>
+                                                <td><span class="badge-system badge-system-success">Vigente</span></td>
+                                                <td>93%</td>
+                                                <td><span class="badge-system badge-system-primary">Confirmada</span></td>
+                                                <td><button class="btn-system btn-system-light btn-system-sm"><i class="bi bi-eye"></i>Ver</button></td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </article>
+                    </div>
+
+                    <aside class="panel-stack">
+                        <article class="card-system">
+                            <div class="card-system-header">
+                                <div>
+                                    <h2 class="card-system-title">Acciones rápidas</h2>
+                                    <p class="card-system-subtitle">Accesos reutilizables para operaciones frecuentes.</p>
+                                </div>
+                            </div>
+                            <div class="card-system-body panel-stack">
+                                <a href="#" class="widget-quick">
+                                    <div class="widget-quick-icon"><i class="bi bi-arrow-repeat"></i></div>
+                                    <div>
+                                        <h3 class="widget-quick-title">Sincronizar con SIAE</h3>
+                                        <p class="widget-quick-text">Ejecuta una actualización manual del origen externo.</p>
+                                    </div>
+                                </a>
+                                <a href="#" class="widget-quick">
+                                    <div class="widget-quick-icon"><i class="bi bi-file-earmark-bar-graph"></i></div>
+                                    <div>
+                                        <h3 class="widget-quick-title">Generar reporte</h3>
+                                        <p class="widget-quick-text">Prepara un resumen institucional descargable.</p>
+                                    </div>
+                                </a>
+                                <a href="#" class="widget-quick">
+                                    <div class="widget-quick-icon"><i class="bi bi-person-plus"></i></div>
+                                    <div>
+                                        <h3 class="widget-quick-title">Nuevo alumno potencial</h3>
+                                        <p class="widget-quick-text">Registra y clasifica oportunidades de matrícula.</p>
+                                    </div>
+                                </a>
+                            </div>
+                        </article>
+
+                        <article class="card-system">
+                            <div class="card-system-header">
+                                <div>
+                                    <h2 class="card-system-title">Estado del sistema</h2>
+                                    <p class="card-system-subtitle">Ejemplo de resumen lateral con badges reutilizables.</p>
+                                </div>
+                            </div>
+                            <div class="card-system-body">
+                                <div class="d-flex flex-column gap-3">
+                                    <div class="d-flex justify-content-between align-items-center"><span>API SIAE</span><span class="badge-system badge-system-success">Operativa</span></div>
+                                    <div class="d-flex justify-content-between align-items-center"><span>Cache local</span><span class="badge-system badge-system-neutral">Pendiente</span></div>
+                                    <div class="d-flex justify-content-between align-items-center"><span>Reportes</span><span class="badge-system badge-system-info">En diseño</span></div>
+                                    <div class="d-flex justify-content-between align-items-center"><span>Alertas</span><span class="badge-system badge-system-warning">Revisión</span></div>
+                                </div>
+                            </div>
+                        </article>
+                    </aside>
+                </section>
+            </div>
+        </main>
+    </div>
+</body>
+</html>

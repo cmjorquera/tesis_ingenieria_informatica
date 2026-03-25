@@ -1,21 +1,21 @@
 body {
-    background: #f4f7fb;
-    color: #1f2937;
+    background: var(--color-bg-app);
+    color: var(--color-text-main);
 }
 
 .card-acceso {
-    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    transition: var(--transition-base);
 }
 
 .card-acceso:hover {
     transform: translateY(-4px);
-    box-shadow: 0 1rem 2rem rgba(15, 23, 42, 0.08);
+    box-shadow: var(--shadow-lg);
 }
 
 pre {
     background: #0f172a;
     color: #e2e8f0;
-    border-radius: 0.75rem;
+    border-radius: var(--radius-lg);
     padding: 1rem;
     overflow: auto;
 }
