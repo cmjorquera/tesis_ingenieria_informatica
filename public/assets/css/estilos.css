@@ -1,0 +1,21 @@
+body {
+    background: #f4f7fb;
+    color: #1f2937;
+}
+
+.card-acceso {
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card-acceso:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 1rem 2rem rgba(15, 23, 42, 0.08);
+}
+
+pre {
+    background: #0f172a;
+    color: #e2e8f0;
+    border-radius: 0.75rem;
+    padding: 1rem;
+    overflow: auto;
+}
