@@ -42,7 +42,7 @@ $nombreUsuarioSesion = obtener_nombre_usuario_sesion();
 </head>
 <body class="system-shell">
 <div class="system-wrapper">
-    <?php require BASE_PATH . '/views/layouts/sidebar.php'; ?>
+    <?php require BASE_PATH . '/views/layouts/sidebar2.php'; ?>
 
     <main class="system-main">
         <div class="content-area">

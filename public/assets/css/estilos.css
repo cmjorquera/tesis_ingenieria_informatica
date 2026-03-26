@@ -153,3 +153,204 @@ pre {
         gap: 0.25rem;
     }
 }
+
+.login-screen {
+    min-height: 100vh;
+    background:
+        radial-gradient(circle at top left, rgba(53, 88, 184, 0.12), transparent 34%),
+        radial-gradient(circle at bottom right, rgba(34, 55, 84, 0.1), transparent 30%),
+        linear-gradient(180deg, #f8fbff 0%, var(--color-bg-app) 100%);
+}
+
+.login-shell {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem 1rem;
+}
+
+.login-card {
+    width: min(100%, 1080px);
+    background: rgba(255, 255, 255, 0.94);
+    border: 1px solid rgba(216, 224, 238, 0.9);
+    border-radius: calc(var(--radius-xl) + 0.2rem);
+    box-shadow: 0 24px 60px rgba(34, 50, 74, 0.12);
+    overflow: hidden;
+    backdrop-filter: blur(10px);
+}
+
+.login-brand-panel {
+    height: 100%;
+    padding: 2rem;
+    color: var(--color-text-white);
+    background: linear-gradient(180deg, #294796 0%, #223754 100%);
+    position: relative;
+}
+
+.login-brand-panel::before,
+.login-brand-panel::after {
+    content: "";
+    position: absolute;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.08);
+}
+
+.login-brand-panel::before {
+    width: 220px;
+    height: 220px;
+    top: -70px;
+    right: -70px;
+}
+
+.login-brand-panel::after {
+    width: 160px;
+    height: 160px;
+    left: -50px;
+    bottom: -50px;
+}
+
+.login-brand-mark {
+    width: 62px;
+    height: 62px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 20px;
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    font-size: 1.6rem;
+}
+
+.login-brand-panel > * {
+    position: relative;
+    z-index: 1;
+}
+
+.login-copy {
+    max-width: 28rem;
+}
+
+.login-form-panel {
+    padding: 2rem;
+}
+
+.login-form-panel .card-system {
+    box-shadow: none;
+    border-color: transparent;
+    background: transparent;
+}
+
+.login-field-icon {
+    position: absolute;
+    left: 1rem;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--color-text-secondary);
+    pointer-events: none;
+    z-index: 3;
+}
+
+.login-input {
+    padding-left: 2.9rem;
+}
+
+.password-toggle {
+    position: absolute;
+    right: 0.55rem;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 4;
+    border: 0;
+    background: transparent;
+    color: var(--color-text-secondary);
+    width: 42px;
+    height: 42px;
+    border-radius: 14px;
+}
+
+.password-toggle:hover,
+.password-toggle:focus-visible {
+    color: var(--color-primary);
+    background: rgba(53, 88, 184, 0.08);
+    outline: none;
+}
+
+.login-divider {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    color: var(--color-text-secondary);
+    font-size: 0.92rem;
+}
+
+.login-divider::before,
+.login-divider::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: var(--color-border-soft);
+}
+
+.alert-login {
+    border: 1px solid transparent;
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-sm);
+}
+
+.alert-login.alert-danger {
+    background: #fcf0f0;
+    border-color: #f1d1d1;
+    color: #924545;
+}
+
+.alert-login.alert-warning {
+    background: #fdf7ea;
+    border-color: #f1e0b8;
+    color: #87651d;
+}
+
+.alert-login.alert-success {
+    background: #eef8f3;
+    border-color: #cfe8da;
+    color: #28634e;
+}
+
+.login-helper-links {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+.login-helper-link {
+    color: var(--color-primary);
+    font-weight: 700;
+}
+
+.login-helper-link:hover {
+    color: var(--color-primary-dark);
+}
+
+@media (max-width: 991.98px) {
+    .login-brand-panel,
+    .login-form-panel {
+        padding: 1.5rem;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .login-shell {
+        padding: 1rem 0.75rem;
+    }
+
+    .login-brand-panel,
+    .login-form-panel {
+        padding: 1.25rem;
+    }
+
+    .login-helper-links {
+        align-items: stretch;
+    }
+}

@@ -43,7 +43,7 @@ if (!function_exists('obtener_id_usuario_sesion')) {
             }
         }
 
-        return 1;
+        return null;
     }
 }
 
@@ -102,7 +102,6 @@ if (!function_exists('obtener_perfiles_usuario')) {
 if (!function_exists('obtener_menus_permitidos_por_usuario')) {
     function obtener_menus_permitidos_por_usuario(int $idUsuario, array $databaseConfig = []): array
     {
-        $idUsuario = 1;
         $connection = menu_dinamico_crear_conexion($databaseConfig);
 
         if (!$connection instanceof PDO) {
@@ -232,10 +231,10 @@ if (!function_exists('obtener_menu_base_sidebar')) {
     {
         return construir_arbol_menus([
             ['id_menu' => 1, 'nombre' => 'Principal', 'url' => '', 'icono' => '', 'id_padre' => null, 'orden' => 1],
-            ['id_menu' => 2, 'nombre' => 'Dashboard', 'url' => 'index.php?modulo=home&accion=index', 'icono' => 'bi-grid-1x2', 'id_padre' => 1, 'orden' => 1],
-            ['id_menu' => 3, 'nombre' => 'Alumnos', 'url' => 'index.php?modulo=alumnos&accion=listado', 'icono' => 'bi-people', 'id_padre' => 1, 'orden' => 2],
-            ['id_menu' => 4, 'nombre' => 'Matriculas', 'url' => 'index.php?modulo=matriculas&accion=dashboard', 'icono' => 'bi-journal-check', 'id_padre' => 1, 'orden' => 3],
-            ['id_menu' => 5, 'nombre' => 'Reportes', 'url' => 'index.php?modulo=reportes&accion=index', 'icono' => 'bi-bar-chart', 'id_padre' => 1, 'orden' => 4],
+            ['id_menu' => 2, 'nombre' => 'Dashboard', 'url' => 'principal.php?modulo=home&accion=index', 'icono' => 'bi-grid-1x2', 'id_padre' => 1, 'orden' => 1],
+            ['id_menu' => 3, 'nombre' => 'Alumnos', 'url' => 'principal.php?modulo=alumnos&accion=listado', 'icono' => 'bi-people', 'id_padre' => 1, 'orden' => 2],
+            ['id_menu' => 4, 'nombre' => 'Matriculas', 'url' => 'principal.php?modulo=matriculas&accion=dashboard', 'icono' => 'bi-journal-check', 'id_padre' => 1, 'orden' => 3],
+            ['id_menu' => 5, 'nombre' => 'Reportes', 'url' => 'principal.php?modulo=reportes&accion=index', 'icono' => 'bi-bar-chart', 'id_padre' => 1, 'orden' => 4],
             ['id_menu' => 6, 'nombre' => 'Modulos futuros', 'url' => '', 'icono' => '', 'id_padre' => null, 'orden' => 2],
             ['id_menu' => 7, 'nombre' => 'Alumnos en riesgo', 'url' => '#', 'icono' => 'bi-exclamation-triangle', 'id_padre' => 6, 'orden' => 1],
             ['id_menu' => 8, 'nombre' => 'Bullying', 'url' => '#', 'icono' => 'bi-shield-check', 'id_padre' => 6, 'orden' => 2],
@@ -244,6 +243,13 @@ if (!function_exists('obtener_menu_base_sidebar')) {
             ['id_menu' => 11, 'nombre' => 'Analisis demografico', 'url' => 'info_registro_civil.php', 'icono' => 'bi-diagram-3', 'id_padre' => 6, 'orden' => 5],
             ['id_menu' => 12, 'nombre' => 'Alumnos por colegio', 'url' => 'alumnos_por_colegio.php', 'icono' => 'bi-buildings', 'id_padre' => 6, 'orden' => 6],
         ]);
+    }
+}
+
+if (!function_exists('menu_dinamico_entry_script')) {
+    function menu_dinamico_entry_script(): string
+    {
+        return '/principal.php';
     }
 }
 
@@ -421,7 +427,7 @@ if (!function_exists('menu_dinamico_resolver_url')) {
         }
 
         if ($url[0] === '?') {
-            return (defined('BASE_URL') ? BASE_URL : '') . '/index.php' . $url;
+            return (defined('BASE_URL') ? BASE_URL : '') . menu_dinamico_entry_script() . $url;
         }
 
         if ($url[0] === '/') {
@@ -430,6 +436,10 @@ if (!function_exists('menu_dinamico_resolver_url')) {
             return $baseUrl !== '' && !str_starts_with($url, $baseUrl)
                 ? $baseUrl . $url
                 : $url;
+        }
+
+        if (str_starts_with($url, 'index.php?')) {
+            $url = 'principal.php?' . substr($url, strlen('index.php?'));
         }
 
         return rtrim((string) (defined('BASE_URL') ? BASE_URL : ''), '/') . '/' . ltrim($url, '/');

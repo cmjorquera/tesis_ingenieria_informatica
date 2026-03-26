@@ -330,8 +330,8 @@ body.sidebar-collapsed .system-main {
 
 body.sidebar-collapsed .sidebar-system {
     width: var(--sidebar-width-collapsed);
-    padding-left: 0.75rem;
-    padding-right: 0.75rem;
+    padding-left: 0.55rem;
+    padding-right: 0.55rem;
 }
 
 body.sidebar-collapsed .sidebar-brand {
@@ -356,21 +356,31 @@ body.sidebar-collapsed .sidebar-link-row {
 }
 
 body.sidebar-collapsed .sidebar-nav-item + .sidebar-nav-item {
-    margin-top: 0.45rem;
+    margin-top: 0.2rem;
 }
 
 body.sidebar-collapsed .sidebar-link,
 body.sidebar-collapsed .sidebar-link-button {
     justify-content: center;
     gap: 0;
-    padding-left: 0.75rem;
-    padding-right: 0.75rem;
+    min-height: 52px;
+    padding: 0.7rem 0.45rem;
+    border-radius: 0.95rem;
 }
 
 body.sidebar-collapsed .sidebar-link i,
 body.sidebar-collapsed .sidebar-link-button i {
-    width: auto;
-    font-size: 1.15rem;
+    width: 100%;
+    font-size: 1.32rem;
+    font-weight: 700;
+    line-height: 1;
+}
+
+body.sidebar-collapsed .sidebar-brand-mark {
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+    font-size: 1.1rem;
 }
 
 .topbar-left,

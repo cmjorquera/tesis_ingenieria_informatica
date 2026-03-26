@@ -98,21 +98,21 @@ declare(strict_types=1);
                 </div>
             </div>
             <div class="card-system-body d-flex flex-column gap-3">
-                <a href="<?php echo e(BASE_URL); ?>/index.php?modulo=alumnos&accion=listado" class="widget-quick">
+                <a href="<?php echo e(BASE_URL); ?>/principal.php?modulo=alumnos&accion=listado" class="widget-quick">
                     <div class="widget-quick-icon"><i class="bi bi-people"></i></div>
                     <div>
                         <h3 class="widget-quick-title">Alumnos</h3>
                         <p class="widget-quick-text">Consulta listados y seguimiento.</p>
                     </div>
                 </a>
-                <a href="<?php echo e(BASE_URL); ?>/index.php?modulo=matriculas&accion=dashboard" class="widget-quick">
+                <a href="<?php echo e(BASE_URL); ?>/principal.php?modulo=matriculas&accion=dashboard" class="widget-quick">
                     <div class="widget-quick-icon"><i class="bi bi-journal-check"></i></div>
                     <div>
                         <h3 class="widget-quick-title">Matrículas</h3>
                         <p class="widget-quick-text">Visualiza indicadores del proceso.</p>
                     </div>
                 </a>
-                <a href="<?php echo e(BASE_URL); ?>/index.php?modulo=reportes&accion=index" class="widget-quick">
+                <a href="<?php echo e(BASE_URL); ?>/principal.php?modulo=reportes&accion=index" class="widget-quick">
                     <div class="widget-quick-icon"><i class="bi bi-bar-chart"></i></div>
                     <div>
                         <h3 class="widget-quick-title">Reportes</h3>
