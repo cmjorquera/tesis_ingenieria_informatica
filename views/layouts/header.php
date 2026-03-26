@@ -3,6 +3,17 @@
 declare(strict_types=1);
 
 $pageTitle = $pageTitle ?? 'Panel Integrador SIAE';
+$pageSubtitle = $pageSubtitle ?? 'Gestion institucional';
+$idUsuarioSesion = obtener_id_usuario_sesion();
+$menusPermitidos = $idUsuarioSesion !== null ? obtener_menus_permitidos_por_usuario($idUsuarioSesion, $databaseConfig ?? []) : [];
+$arbolMenu = construir_arbol_menus($menusPermitidos);
+
+if ($arbolMenu === []) {
+    $arbolMenu = obtener_menu_base_sidebar();
+}
+
+$htmlMenu = renderizar_html_menu($arbolMenu);
+$nombreUsuarioSesion = obtener_nombre_usuario_sesion();
 ?>
 <!doctype html>
 <html lang="es">
@@ -29,33 +40,29 @@ $pageTitle = $pageTitle ?? 'Panel Integrador SIAE';
     <link rel="stylesheet" href="<?php echo e(BASE_URL); ?>/public/assets/css/system-ui.css">
     <link rel="stylesheet" href="<?php echo e(BASE_URL); ?>/public/assets/css/estilos.css">
 </head>
-<body>
-<nav class="navbar navbar-expand-lg navbar-dark bg-primary shadow-sm">
-    <div class="container">
-        <a class="navbar-brand fw-semibold" href="<?php echo e(BASE_URL); ?>/index.php">
-            <?php echo e($appConfig['name'] ?? APP_NAME); ?>
-        </a>
-        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarPrincipal" aria-controls="navbarPrincipal" aria-expanded="false" aria-label="Mostrar navegacion">
-            <span class="navbar-toggler-icon"></span>
-        </button>
-        <div class="collapse navbar-collapse" id="navbarPrincipal">
-            <ul class="navbar-nav ms-auto">
-                <li class="nav-item">
-                    <a class="nav-link" href="<?php echo e(BASE_URL); ?>/index.php?modulo=home&accion=index">Inicio</a>
-                </li>
-                <li class="nav-item">
-                    <a class="nav-link" href="<?php echo e(BASE_URL); ?>/index.php?modulo=alumnos&accion=listado">Alumnos</a>
-                </li>
-                <li class="nav-item">
-                    <a class="nav-link" href="<?php echo e(BASE_URL); ?>/index.php?modulo=matriculas&accion=dashboard">Matriculas</a>
-                </li>
-                <li class="nav-item">
-                    <a class="nav-link" href="<?php echo e(BASE_URL); ?>/index.php?modulo=reportes&accion=index">Reportes</a>
-                </li>
-            </ul>
-        </div>
-    </div>
-</nav>
+<body class="system-shell">
+<div class="system-wrapper">
+    <?php require BASE_PATH . '/views/layouts/sidebar.php'; ?>
 
-<main class="py-4">
-    <div class="container">
+    <main class="system-main">
+        <div class="content-area">
+            <header class="topbar-system">
+                <div class="topbar-left">
+                    <button class="topbar-icon-action d-lg-none" type="button" data-sidebar-toggle="true" aria-label="Mostrar menu">
+                        <i class="bi bi-list"></i>
+                    </button>
+                    <div>
+                        <strong><?php echo e($pageTitle); ?></strong>
+                        <div class="text-soft small"><?php echo e($pageSubtitle); ?></div>
+                    </div>
+                </div>
+                <div class="topbar-right">
+                    <div class="topbar-profile">
+                        <div>
+                            <strong><?php echo e($nombreUsuarioSesion); ?></strong>
+                            <small>Perfil institucional</small>
+                        </div>
+                        <div class="topbar-avatar"><?php echo e(strtoupper(substr($nombreUsuarioSesion, 0, 2))); ?></div>
+                    </div>
+                </div>
+            </header>

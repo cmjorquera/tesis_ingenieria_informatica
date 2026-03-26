@@ -14,6 +14,7 @@ $appConfig = require BASE_PATH . '/config/app.php';
 require_once BASE_PATH . '/config/api.php';
 $databaseConfig = require BASE_PATH . '/config/database.php';
 require_once BASE_PATH . '/helpers/funciones.php';
+require_once BASE_PATH . '/helpers/menu_dinamico.php';
 
 spl_autoload_register(static function (string $className): void {
     $directories = [

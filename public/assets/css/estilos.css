@@ -19,3 +19,131 @@ pre {
     padding: 1rem;
     overflow: auto;
 }
+
+.dynamic-menu .nav-link,
+.dynamic-menu .dropdown-item {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+}
+
+.dynamic-menu .dropdown-item.active,
+.dynamic-menu .dropdown-item:active {
+    color: #fff;
+    background-color: var(--color-primary);
+}
+
+.dynamic-menu .dropdown-submenu {
+    position: relative;
+}
+
+.dynamic-menu .dropdown-submenu > .dropdown-toggle::after {
+    float: right;
+    margin-top: 0.55rem;
+    transform: rotate(-90deg);
+}
+
+.dynamic-menu .dropdown-submenu > .dropdown-menu {
+    top: 0;
+    left: 100%;
+    margin-top: -0.125rem;
+    margin-left: 0.1rem;
+}
+
+.dynamic-menu .dropdown-menu.show {
+    display: block;
+}
+
+.footer-system {
+    margin-top: 1.5rem;
+    padding: 1rem 0 0.25rem;
+}
+
+.sidebar-link-row {
+    display: flex;
+    align-items: stretch;
+    gap: 0.35rem;
+}
+
+.sidebar-link-row > .sidebar-link {
+    flex: 1;
+}
+
+.sidebar-link-button {
+    width: 100%;
+    border: 0;
+    background: transparent;
+    text-align: left;
+}
+
+.sidebar-link-button .sidebar-link-caret {
+    margin-left: auto;
+}
+
+.sidebar-link-caret,
+.sidebar-link-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.sidebar-link-caret i,
+.sidebar-link-toggle i {
+    transition: transform 0.2s ease;
+}
+
+.sidebar-link-caret.is-open i,
+.sidebar-link-toggle[aria-expanded="true"] i {
+    transform: rotate(180deg);
+}
+
+.sidebar-link-toggle {
+    width: 44px;
+    min-width: 44px;
+    border: 0;
+    border-radius: 1rem;
+    background: transparent;
+    color: rgba(247, 250, 255, 0.75);
+}
+
+.sidebar-link-toggle:hover {
+    background: var(--color-bg-sidebar-hover);
+    color: #fff;
+}
+
+.sidebar-submenu {
+    padding-top: 0.35rem;
+}
+
+.sidebar-nav-sublevel {
+    padding-left: 1rem;
+}
+
+.sidebar-nav-sublevel .sidebar-link {
+    font-size: 0.97rem;
+    font-weight: 500;
+    padding-top: 0.72rem;
+    padding-bottom: 0.72rem;
+}
+
+.sidebar-nav-sublevel .sidebar-link i {
+    font-size: 0.92rem;
+}
+
+@media (max-width: 991.98px) {
+    .dynamic-menu .dropdown-submenu > .dropdown-menu {
+        position: static;
+        margin-left: 1rem;
+        border: 0;
+        box-shadow: none;
+        padding-top: 0;
+    }
+
+    .dynamic-menu .dropdown-submenu > .dropdown-toggle::after {
+        transform: rotate(0deg);
+    }
+
+    .sidebar-link-row {
+        gap: 0.25rem;
+    }
+}

@@ -25,6 +25,7 @@ class BaseController
 
         extract($data, EXTR_SKIP);
         $appConfig = $this->appConfig;
+        $databaseConfig = $this->databaseConfig;
 
         require BASE_PATH . '/views/layouts/header.php';
         require $viewPath;
