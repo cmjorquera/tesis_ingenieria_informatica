@@ -48,7 +48,7 @@ $nombreUsuarioSesion = obtener_nombre_usuario_sesion();
         <div class="content-area">
             <header class="topbar-system">
                 <div class="topbar-left">
-                    <button class="topbar-icon-action d-lg-none" type="button" data-sidebar-toggle="true" aria-label="Mostrar menu">
+                    <button class="topbar-icon-action" type="button" data-sidebar-toggle="true" aria-label="Alternar menu">
                         <i class="bi bi-list"></i>
                     </button>
                     <div>

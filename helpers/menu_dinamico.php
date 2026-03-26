@@ -102,6 +102,7 @@ if (!function_exists('obtener_perfiles_usuario')) {
 if (!function_exists('obtener_menus_permitidos_por_usuario')) {
     function obtener_menus_permitidos_por_usuario(int $idUsuario, array $databaseConfig = []): array
     {
+        $idUsuario = 1;
         $connection = menu_dinamico_crear_conexion($databaseConfig);
 
         if (!$connection instanceof PDO) {
@@ -129,7 +130,7 @@ if (!function_exists('obtener_menus_permitidos_por_usuario')) {
                 ON mp.id_perfil = up.id_perfil
             INNER JOIN menus m
                 ON m.id_menu = mp.id_menu
-            WHERE up.id_usuario = 1
+            WHERE up.id_usuario = :id_usuario
               AND mp.ver = 1
               AND m.activo = 1
               AND m.visible = 1
@@ -328,6 +329,17 @@ if (!function_exists('menu_dinamico_ordenar_arbol')) {
     function menu_dinamico_ordenar_arbol(array &$nodes): void
     {
         usort($nodes, static function (array $left, array $right): int {
+            $leftIsLogout = (int) ($left['id_menu'] ?? 0) === 71;
+            $rightIsLogout = (int) ($right['id_menu'] ?? 0) === 71;
+
+            if ($leftIsLogout && !$rightIsLogout) {
+                return 1;
+            }
+
+            if (!$leftIsLogout && $rightIsLogout) {
+                return -1;
+            }
+
             $orderCompare = ($left['orden'] ?? 9999) <=> ($right['orden'] ?? 9999);
 
             if ($orderCompare !== 0) {
@@ -531,11 +543,11 @@ if (!function_exists('menu_dinamico_renderizar_item')) {
             $html .= '<div class="sidebar-link-row">';
 
             if ($url !== '') {
-                $html .= '<a href="' . e($url) . '" class="sidebar-link' . ($isActive ? ' active' : '') . '">';
+                $html .= '<a href="' . e($url) . '" class="sidebar-link' . ($isActive ? ' active' : '') . '" title="' . $label . '">';
                 $html .= menu_dinamico_renderizar_contenido_enlace($icon, $label);
                 $html .= '</a>';
             } else {
-                $html .= '<button class="sidebar-link sidebar-link-button' . ($isOpen ? ' active' : '') . '" type="button" data-bs-toggle="collapse" data-bs-target="#' . $collapseId . '" aria-expanded="' . ($isOpen ? 'true' : 'false') . '" aria-controls="' . $collapseId . '">';
+                $html .= '<button class="sidebar-link sidebar-link-button' . ($isOpen ? ' active' : '') . '" type="button" data-bs-toggle="collapse" data-bs-target="#' . $collapseId . '" aria-expanded="' . ($isOpen ? 'true' : 'false') . '" aria-controls="' . $collapseId . '" title="' . $label . '">';
                 $html .= menu_dinamico_renderizar_contenido_enlace($icon, $label, true, $isOpen);
                 $html .= '</button>';
             }
@@ -558,7 +570,7 @@ if (!function_exists('menu_dinamico_renderizar_item')) {
         }
 
         $finalUrl = $url !== '' ? $url : '#';
-        $html .= '<a href="' . e($finalUrl) . '" class="sidebar-link' . ($isActive ? ' active' : '') . '"' . ($isActive ? ' aria-current="page"' : '') . '>';
+        $html .= '<a href="' . e($finalUrl) . '" class="sidebar-link' . ($isActive ? ' active' : '') . '" title="' . $label . '"' . ($isActive ? ' aria-current="page"' : '') . '>';
         $html .= menu_dinamico_renderizar_contenido_enlace($icon, $label);
         $html .= '</a>';
         $html .= '</li>';

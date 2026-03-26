@@ -74,6 +74,7 @@ pre {
     border: 0;
     background: transparent;
     text-align: left;
+    color: rgba(247, 250, 255, 0.92);
 }
 
 .sidebar-link-button .sidebar-link-caret {
@@ -113,6 +114,11 @@ pre {
 
 .sidebar-submenu {
     padding-top: 0.35rem;
+}
+
+.sidebar-system .sidebar-link[title],
+.sidebar-system .sidebar-link-button[title] {
+    position: relative;
 }
 
 .sidebar-nav-sublevel {

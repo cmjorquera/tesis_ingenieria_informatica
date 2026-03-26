@@ -81,12 +81,37 @@ function inicializarMenuDinamico() {
 function inicializarSidebarSistema() {
     var toggle = document.querySelector('[data-sidebar-toggle="true"]');
     var sidebar = document.querySelector('.sidebar-system');
+    var body = document.body;
+    var storageKey = 'tesis_sidebar_collapsed';
 
-    if (!toggle || !sidebar) {
+    if (!toggle || !sidebar || !body) {
         return;
     }
 
+    var aplicarEstado = function () {
+        var isMobile = window.matchMedia('(max-width: 991.98px)').matches;
+        var shouldCollapse = !isMobile && window.localStorage.getItem(storageKey) === '1';
+
+        body.classList.toggle('sidebar-collapsed', shouldCollapse);
+
+        if (isMobile) {
+            sidebar.classList.remove('is-visible');
+        }
+    };
+
     toggle.addEventListener('click', function () {
-        sidebar.classList.toggle('is-visible');
+        var isMobile = window.matchMedia('(max-width: 991.98px)').matches;
+
+        if (isMobile) {
+            sidebar.classList.toggle('is-visible');
+            return;
+        }
+
+        var collapsed = !body.classList.contains('sidebar-collapsed');
+        body.classList.toggle('sidebar-collapsed', collapsed);
+        window.localStorage.setItem(storageKey, collapsed ? '1' : '0');
     });
+
+    window.addEventListener('resize', aplicarEstado);
+    aplicarEstado();
 }

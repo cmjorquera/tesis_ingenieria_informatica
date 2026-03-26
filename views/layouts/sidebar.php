@@ -7,7 +7,7 @@ declare(strict_types=1);
         <div class="sidebar-brand-mark">
             <i class="bi bi-buildings"></i>
         </div>
-        <div>
+        <div class="sidebar-brand-copy">
             <div class="sidebar-brand-title"><?php echo e($appConfig['name'] ?? APP_NAME); ?></div>
             <div class="sidebar-brand-subtitle">Gestion institucional</div>
         </div>
