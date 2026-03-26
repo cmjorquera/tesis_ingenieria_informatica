@@ -48,9 +48,6 @@ $nombreUsuarioSesion = obtener_nombre_usuario_sesion();
         <div class="content-area">
             <header class="topbar-system">
                 <div class="topbar-left">
-                    <button class="topbar-icon-action" type="button" data-sidebar-toggle="true" aria-label="Alternar menu">
-                        <i class="bi bi-list"></i>
-                    </button>
                     <div>
                         <strong><?php echo e($pageTitle); ?></strong>
                         <div class="text-soft small"><?php echo e($pageSubtitle); ?></div>

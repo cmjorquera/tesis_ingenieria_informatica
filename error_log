@@ -1,0 +1,32 @@
+[26-Mar-2026 14:25:08 UTC] PHP Warning:  Module "exif" is already loaded in Unknown on line 0
+[26-Mar-2026 14:25:08 UTC] PHP Warning:  Module "fileinfo" is already loaded in Unknown on line 0
+[26-Mar-2026 11:25:08 America/Santiago] PHP Warning:  require(/home/qaseduc/public_html/jorquera/tesis/views/layouts/sidebar.php): Failed to open stream: No such file or directory in /home/qaseduc/public_html/jorquera/tesis/views/layouts/header.php on line 45
+[26-Mar-2026 11:25:08 America/Santiago] PHP Fatal error:  Uncaught Error: Failed opening required '/home/qaseduc/public_html/jorquera/tesis/views/layouts/sidebar.php' (include_path='.:/opt/cpanel/ea-php83/root/usr/share/pear') in /home/qaseduc/public_html/jorquera/tesis/views/layouts/header.php:45
+Stack trace:
+#0 /home/qaseduc/public_html/jorquera/tesis/controllers/BaseController.php(30): require()
+#1 /home/qaseduc/public_html/jorquera/tesis/controllers/HomeController.php(9): BaseController->render('home/index', Array)
+#2 /home/qaseduc/public_html/jorquera/tesis/index.php(66): HomeController->index()
+#3 {main}
+  thrown in /home/qaseduc/public_html/jorquera/tesis/views/layouts/header.php on line 45
+[26-Mar-2026 14:25:25 UTC] PHP Warning:  Module "exif" is already loaded in Unknown on line 0
+[26-Mar-2026 14:25:25 UTC] PHP Warning:  Module "fileinfo" is already loaded in Unknown on line 0
+[26-Mar-2026 11:25:25 America/Santiago] PHP Warning:  require(/home/qaseduc/public_html/jorquera/tesis/views/layouts/sidebar.php): Failed to open stream: No such file or directory in /home/qaseduc/public_html/jorquera/tesis/views/layouts/header.php on line 45
+[26-Mar-2026 11:25:25 America/Santiago] PHP Fatal error:  Uncaught Error: Failed opening required '/home/qaseduc/public_html/jorquera/tesis/views/layouts/sidebar.php' (include_path='.:/opt/cpanel/ea-php83/root/usr/share/pear') in /home/qaseduc/public_html/jorquera/tesis/views/layouts/header.php:45
+Stack trace:
+#0 /home/qaseduc/public_html/jorquera/tesis/controllers/BaseController.php(30): require()
+#1 /home/qaseduc/public_html/jorquera/tesis/controllers/HomeController.php(9): BaseController->render('home/index', Array)
+#2 /home/qaseduc/public_html/jorquera/tesis/index.php(66): HomeController->index()
+#3 {main}
+  thrown in /home/qaseduc/public_html/jorquera/tesis/views/layouts/header.php on line 45
+[26-Mar-2026 14:25:28 UTC] PHP Warning:  Module "exif" is already loaded in Unknown on line 0
+[26-Mar-2026 14:25:28 UTC] PHP Warning:  Module "fileinfo" is already loaded in Unknown on line 0
+[26-Mar-2026 11:25:29 America/Santiago] PHP Warning:  require(/home/qaseduc/public_html/jorquera/tesis/views/layouts/sidebar.php): Failed to open stream: No such file or directory in /home/qaseduc/public_html/jorquera/tesis/views/layouts/header.php on line 45
+[26-Mar-2026 11:25:29 America/Santiago] PHP Fatal error:  Uncaught Error: Failed opening required '/home/qaseduc/public_html/jorquera/tesis/views/layouts/sidebar.php' (include_path='.:/opt/cpanel/ea-php83/root/usr/share/pear') in /home/qaseduc/public_html/jorquera/tesis/views/layouts/header.php:45
+Stack trace:
+#0 /home/qaseduc/public_html/jorquera/tesis/controllers/BaseController.php(30): require()
+#1 /home/qaseduc/public_html/jorquera/tesis/controllers/HomeController.php(9): BaseController->render('home/index', Array)
+#2 /home/qaseduc/public_html/jorquera/tesis/index.php(66): HomeController->index()
+#3 {main}
+  thrown in /home/qaseduc/public_html/jorquera/tesis/views/layouts/header.php on line 45
+[26-Mar-2026 14:27:53 UTC] PHP Warning:  Module "exif" is already loaded in Unknown on line 0
+[26-Mar-2026 14:27:53 UTC] PHP Warning:  Module "fileinfo" is already loaded in Unknown on line 0

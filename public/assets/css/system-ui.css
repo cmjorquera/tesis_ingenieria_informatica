@@ -227,6 +227,18 @@ a:hover {
     border-radius: 14px;
     background: rgba(255, 255, 255, 0.12);
     font-size: 1.2rem;
+    border: 0;
+    color: inherit;
+    flex: 0 0 auto;
+}
+
+.sidebar-brand-toggle:hover {
+    background: rgba(255, 255, 255, 0.18);
+}
+
+.sidebar-brand-toggle:focus-visible {
+    outline: 2px solid rgba(255, 255, 255, 0.6);
+    outline-offset: 2px;
 }
 
 .sidebar-brand-title {
